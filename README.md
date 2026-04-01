@@ -4,6 +4,7 @@
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![PWA](https://img.shields.io/badge/PWA-Ready-success?style=for-the-badge&logo=pwa)
+![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)
 
 Aplikasi pencatat keuangan pribadi berbasis web yang cepat, aman, dan bisa digunakan sepenuhnya secara *offline*. Dibangun dengan Vanilla JavaScript tanpa *framework* yang berat, namun menawarkan pengalaman pengguna (UX) setara aplikasi *native* profesional.
 
