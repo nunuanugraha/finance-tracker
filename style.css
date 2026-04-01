@@ -1,0 +1,534 @@
+/* ================= CSS VARIABLES ================= */
+:root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --income-bg: #dcfce7;
+    --income-text: #166534;
+    --expense-bg: #fee2e2;
+    --expense-text: #991b1b;
+    --balance-bg: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+}
+
+body.dark {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --income-bg: rgba(22, 163, 74, 0.15);
+    --income-text: #4ade80;
+    --expense-bg: rgba(220, 38, 38, 0.15);
+    --expense-text: #f87171;
+    --balance-bg: linear-gradient(135deg, #3730a3 0%, #1d4ed8 100%);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-body);
+    color: var(--text-main);
+    transition: 0.3s;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ================= AUTH / LOGIN SCREEN ================= */
+#auth-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-body);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.auth-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.auth-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 24px 0;
+}
+
+.auth-input-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.auth-input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.link-text {
+    margin-top: 16px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.link-text:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* ================= HEADER ================= */
+.app-header {
+    background: rgba(var(--bg-card), 0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+body.dark .app-header {
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.header-content {
+    max-width: 900px;
+    margin: auto;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.header-actions button {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.btn-logout {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border-color: #fecaca !important;
+}
+
+body.dark .btn-logout {
+    background: rgba(220, 38, 38, 0.2) !important;
+    color: #f87171 !important;
+    border-color: rgba(220, 38, 38, 0.3) !important;
+}
+
+/* ================= CONTAINER & CARDS ================= */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 24px 16px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* ================= SUMMARY ================= */
+.summary-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.summary-card h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.income {
+    color: var(--income-text);
+}
+
+.expense {
+    color: var(--expense-text);
+}
+
+.balance-card {
+    background: var(--balance-bg);
+    color: white !important;
+    border: none;
+}
+
+.balance-card h4,
+.balance-card h3 {
+    color: white;
+}
+
+/* ================= INPUTS ================= */
+input,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-body);
+    color: var(--text-main);
+    margin-top: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+h3.section-title {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* ================= TABLE ================= */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-income {
+    background: var(--income-bg);
+    color: var(--income-text);
+}
+
+.badge-expense {
+    background: var(--expense-bg);
+    color: var(--expense-text);
+}
+
+.action {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.edit {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+}
+
+.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+/* ================= FILTER & SEARCH ================= */
+.filter-pills {
+    display: flex;
+    background: var(--bg-body);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.filter-pills button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.filter-pills button.active {
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+    margin-top: 12px;
+}
+
+.search-box {
+    position: relative;
+    margin-top: 6px;
+}
+
+.search-box input {
+    margin-top: 0;
+    /* Menghilangkan margin bawaan input */
+    padding-left: 36px;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    /* Turun ke tengah kotak */
+    transform: translateY(-50%);
+    /* Tarik ke atas setengah dari ukuran ikonnya */
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+    /* Trik pro: Biar kalau ikonnya kepencet, kursor tetap masuk ke kolom ketik */
+}
+
+/* ================= CHART ================= */
+.chart-container {
+    height: 250px;
+    position: relative;
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* ================= FAB ================= */
+.fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 28px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    z-index: 100;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .balance-card {
+        order: -1;
+    }
+
+    td,
+    th {
+        white-space: nowrap;
+    }
+}
+
+/* ================= CHART TOGGLE ================= */
+.chart-toggle {
+    display: flex;
+    background: var(--bg-body);
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.chart-toggle button {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chart-toggle button.active {
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ================= SMART INSIGHTS ================= */
+.insight-card {
+    background: linear-gradient(to right, rgba(79, 70, 229, 0.05), rgba(59, 130, 246, 0.05));
+    border-left: 4px solid var(--primary);
+    margin-bottom: 16px;
+}
+
+body.dark .insight-card {
+    background: linear-gradient(to right, rgba(79, 70, 229, 0.1), rgba(59, 130, 246, 0.1));
+}
+
+.insight-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.insight-icon {
+    font-size: 18px;
+}
+
+.insight-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.insight-highlight {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.insight-good {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.insight-bad {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+body.dark .insight-good {
+    color: #4ade80;
+}
+
+body.dark .insight-bad {
+    color: #f87171;
+}

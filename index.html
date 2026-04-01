@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="auth-screen">
+
+    <div class="auth-card" id="login-form">
+      <span class="auth-icon">🔐</span>
+      <h2 class="auth-title" data-i18n="authLoginTitle">Masuk</h2>
+      <p class="auth-subtitle" data-i18n="authLoginSub">Pilih akun dan masukkan PIN kamu.</p>
+
+      <div class="auth-input-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="Misal: nunu" autocomplete="off">
+      </div>
+      <div class="auth-input-group">
+        <label>PIN</label>
+        <input type="password" id="login-pin" inputmode="numeric" placeholder="••••" maxlength="6">
+      </div>
+
+      <button class="btn" onclick="loginAccount()" data-i18n="btnLogin">Login</button>
+      <p class="link-text" onclick="toggleAuth('register')" data-i18n="linkRegister">Belum punya akun? Daftar di sini
+      </p>
+    </div>
+
+    <div class="auth-card" id="register-form" style="display: none;">
+      <span class="auth-icon">👋</span>
+      <h2 class="auth-title" data-i18n="authRegTitle">Daftar Akun Baru</h2>
+      <p class="auth-subtitle" data-i18n="authRegSub">Buat ruang keuangan pribadimu.</p>
+
+      <div class="auth-input-group">
+        <label data-i18n="authNameLabel">Nama Panggilan</label>
+        <input type="text" id="reg-name" placeholder="Misal: Nunu" autocomplete="off">
+      </div>
+      <div class="auth-input-group">
+        <label>Username (Untuk Login)</label>
+        <input type="text" id="reg-username" placeholder="Misal: nunu123" autocomplete="off">
+      </div>
+      <div class="auth-input-group">
+        <label data-i18n="authPinLabel">Buat PIN (Min. 4 Angka)</label>
+        <input type="password" id="reg-pin" inputmode="numeric" placeholder="••••" maxlength="6">
+      </div>
+
+      <button class="btn" onclick="registerAccount()" data-i18n="btnRegister">Buat Akun & Mulai</button>
+      <p class="link-text" onclick="toggleAuth('login')" data-i18n="linkLogin">Sudah punya akun? Masuk</p>
+    </div>
+
+  </div>
+
+  <div id="main-app" style="display: none;">
+    <header class="app-header">
+      <div class="header-content">
+        <div>
+          <div class="app-title" id="app-greeting">Finance Tracker</div>
+          <div class="app-subtitle" id="app-account-info">Kelola keuangan harian kamu dengan mudah</div>
+        </div>
+        <div class="header-actions">
+          <button onclick="exportExcel()" data-i18n="btnExport">⬇ Export</button>
+          <button onclick="document.getElementById('import-file').click()" data-i18n="btnImport">⬆ Import</button>
+          <button onclick="toggleDarkMode()">🌙/☀️</button>
+          <button onclick="toggleLanguage()">🌐 EN/ID</button>
+          <button onclick="logoutAccount()" class="btn-logout" data-i18n="btnLogout">🚪 Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <input type="file" id="import-file" accept=".xlsx,.xls" style="display:none" onchange="importExcel(event)">
+
+    <div class="container">
+
+      <div class="card">
+        <div class="filter-pills">
+          <button onclick="setTypeFilter('all')" class="active" id="filter-all" data-i18n="filterAll">Semua</button>
+          <button onclick="setTypeFilter('income')" id="filter-income" data-i18n="filterIncome">Pemasukan</button>
+          <button onclick="setTypeFilter('expense')" id="filter-expense" data-i18n="filterExpense">Pengeluaran</button>
+        </div>
+
+        <div class="filter-grid">
+          <div>
+            <label style="font-size: 12px; color: var(--text-muted);" data-i18n="filterPeriod">Periode Transaksi</label>
+            <input type="month" id="filter-month" onchange="render()">
+          </div>
+          <div>
+            <label style="font-size: 12px; color: var(--text-muted);" data-i18n="searchTitle">Cari Transaksi</label>
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="search-input" data-i18n-ph="phSearch" placeholder="Ketik kata kunci..."
+                oninput="render()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card summary-card balance-card">
+          <h4 data-i18n="summaryBalance">Total Saldo</h4>
+          <h3>Rp <span id="balance">0</span></h3>
+        </div>
+        <div class="card summary-card">
+          <h4 data-i18n="summaryIncome">Pemasukan</h4>
+          <h3 class="income">Rp <span id="income">0</span></h3>
+        </div>
+        <div class="card summary-card">
+          <h4 data-i18n="summaryExpense">Pengeluaran</h4>
+          <h3 class="expense">Rp <span id="expense">0</span></h3>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 class="section-title" data-i18n="chartTitle" style="margin: 0;">📊 Grafik</h3>
+          <div class="chart-toggle">
+            <button id="btn-chart-expense" onclick="setChartView('expense')"
+              data-i18n="filterExpense">Pengeluaran</button>
+            <button id="btn-chart-income" onclick="setChartView('income')" data-i18n="filterIncome">Pemasukan</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 16px;">
+          <p id="chart-label" style="font-size: 12px; color: var(--text-muted); margin: 0; font-weight: 500;">Total
+            Pengeluaran</p>
+          <h2 id="chart-total" style="font-size: 28px; font-weight: 700; margin: 4px 0 0 0; letter-spacing: -0.5px;">Rp
+            0</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="card insight-card" id="insight-section" style="display: none;">
+        <div class="insight-header">
+          <span class="insight-icon">💡</span>
+          <h3 class="section-title" style="margin: 0;" data-i18n="insightTitle">Analitik Pintar</h3>
+        </div>
+        <p id="insight-text" class="insight-text">Sedang menganalisis data...</p>
+      </div>
+
+      <div class="card" id="form-section">
+        <h3 class="section-title" data-i18n="formTitle">✍️ Tambah Transaksi</h3>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+          <input type="date" id="date">
+          <select id="type">
+            <option value="income" data-i18n="optIncome">Pemasukan</option>
+            <option value="expense" data-i18n="optExpense">Pengeluaran</option>
+          </select>
+        </div>
+
+        <datalist id="categoryList"></datalist>
+        <input type="text" id="category" list="categoryList" data-i18n-ph="phCategory"
+          placeholder="Kategori (Ketik atau pilih)">
+
+        <input type="tel" id="amount" data-i18n-ph="phAmount" placeholder="Jumlah (Rp)">
+        <input type="text" id="desc" data-i18n-ph="phDesc" placeholder="Keterangan singkat">
+
+        <button class="btn" onclick="submitData()" data-i18n="btnSave">Simpan Transaksi</button>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" data-i18n="tableTitle">📋 Riwayat Transaksi</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Tanggal</th>
+                <th data-i18n="thCategory">Kategori</th>
+                <th data-i18n="thStatus">Status</th>
+                <th data-i18n="thAmount">Jumlah</th>
+                <th data-i18n="thDesc">Keterangan</th>
+                <th data-i18n="thAction">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card tools-card" style="margin-top: 24px;">
+        <h3 class="section-title" data-i18n="toolsTitle">⚙️ Pengaturan Data Akun</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: -10px; margin-bottom: 16px;">Data di bawah ini
+          hanya memengaruhi akun kamu saat ini.</p>
+        <div class="grid" style="grid-template-columns: 1fr; gap: 12px;">
+          <button class="btn" style="background: #ef4444; margin: 0;" onclick="deleteAllData()"
+            data-i18n="btnClearTitle">🗑️ Hapus Semua Data Transaksiku</button>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="fab" onclick="scrollToForm()">+</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
