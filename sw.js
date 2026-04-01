@@ -35,7 +35,14 @@ self.addEventListener('activate', event => {
 });
 
 // Strategi: Network-First (Ambil file baru dulu, kalau offline baru pakai Cache)
+// Strategi: Network-First (Ambil file baru dulu, kalau offline baru pakai Cache)
 self.addEventListener('fetch', event => {
+  
+  // PENGAMAN BARU: Abaikan request dari Chrome Extension atau skema non-HTTP lainnya
+  if (!event.request.url.startsWith('http')) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then(response => {

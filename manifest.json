@@ -1,16 +1,16 @@
 {
-  name Finance Tracker,
-  short_name Finance,
-  description Kelola keuangan harian kamu dengan mudah,
-  start_url .index.html,
-  display standalone,
-  background_color #f8fafc,
-  theme_color #4f46e5,
-  icons [
+  "name": "Finance Tracker",
+  "short_name": "Finance",
+  "description": "Kelola keuangan harian kamu dengan mudah",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
     {
-      src httpscdn-icons-png.flaticon.com51229332933116.png,
-      sizes 512x512,
-      type imagepng
+      "src": "https://cdn-icons-png.flaticon.com/512/2933/2933116.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
